@@ -8,6 +8,7 @@ import os
 import sqlite3
 import ssl
 import tempfile
+import time
 import urllib.parse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -24,7 +25,12 @@ def utc_now_iso():
 
 def get_storage_config():
     """Determine active database backend and connection target."""
-    database_url = (os.environ.get("DATABASE_URL") or "").strip()
+    database_url = (
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("POSTGRES_URL")
+        or os.environ.get("POSTGRES_PRISMA_URL")
+        or ""
+    ).strip()
     if database_url.startswith("postgres://"):
         database_url = "postgresql://" + database_url[len("postgres://"):]
 
@@ -74,10 +80,11 @@ def _connect_pg8000(database_url):
     return pg8000.dbapi.connect(
         user=urllib.parse.unquote(parsed.username or ""),
         password=urllib.parse.unquote(parsed.password or ""),
-        host=parsed.hostname or "localhost",
+        host=hostname,
         port=parsed.port or 5432,
         database=(parsed.path or "/postgres").lstrip("/"),
         ssl_context=ssl_context,
+        timeout=15,
     )
 
 
@@ -95,7 +102,12 @@ def get_connection():
     backend = cfg["backend"]
 
     if backend == "postgresql":
-        conn = _connect_pg8000(cfg["url"])
+        try:
+            conn = _connect_pg8000(cfg["url"])
+        except Exception:
+            # Retry once to handle serverless cold-start wake-up (e.g. Neon scale-to-zero)
+            time.sleep(0.5)
+            conn = _connect_pg8000(cfg["url"])
     else:
         db_dir = os.path.dirname(os.path.abspath(cfg["path"]))
         if db_dir:

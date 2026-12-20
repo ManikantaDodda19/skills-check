@@ -503,3 +503,14 @@ def test_vercel_ephemeral_fallback_payload(tmp_path, monkeypatch):
     ):
         assert ep in cache
 
+
+def test_vercel_postgres_url_detection(monkeypatch):
+    import db
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("POSTGRES_URL", "postgres://user:pass@ep-demo.aws.neon.tech/neondb?sslmode=require")
+    cfg = db.get_storage_config()
+    assert cfg["backend"] == "postgresql"
+    assert cfg["persistent"] is True
+    assert cfg["url"].startswith("postgresql://")
+
