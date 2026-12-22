@@ -1,5 +1,10 @@
 # Skills Check — AI-Powered Resume Analyzer & Career Recommendation System
 
+[![Python Tests](https://github.com/ManikantaDodda19/skills-check/actions/workflows/ci.yml/badge.svg)](https://github.com/ManikantaDodda19/skills-check/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-brightgreen)](https://skills-check-ms.vercel.app/)
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)](https://www.python.org/)
+
+
 ## About
 
 **Skills Check** is an AI-powered resume analysis and career guidance platform. It parses PDF and DOCX resumes, estimates ATS keyword coverage, compares resumes with target roles and job descriptions, identifies skill gaps, recommends suitable career paths, creates a personalized three-stage learning roadmap, and generates downloadable PDF reports.
@@ -206,6 +211,14 @@ python -m pytest -v
 > **Note on Serverless ML Constraints:** Full PyTorch + `sentence-transformers` exceeds Vercel's 250 MB serverless bundle limit. By default, Skills Check runs its lightweight `scikit-learn` TF-IDF + LSA semantic fallback on Vercel, and optionally upgrades to `all-MiniLM-L6-v2` via `HF_API_TOKEN` (zero bundle overhead) or local `SentenceTransformer` when self-hosted.
 
 ---
+
+## 17. Contributing
+
+Contributions, bug reports, and feature suggestions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request. Use the repository's issue templates for bug reports and feature requests.
+
+## 18. Security
+
+For responsible disclosure of security vulnerabilities, please follow the instructions in [SECURITY.md](SECURITY.md). Do not publish credentials, personal resumes, session tokens, or other sensitive information in issues.
 
 ## 16. Future Enhancements
 
