@@ -1,6 +1,12 @@
 # Skills Check — AI-Powered Resume Analyzer & Career Recommendation System
 
-Skills Check is a full-stack web application that parses PDF and DOCX resumes, analyzes ATS keyword coverage and section structure, computes TF-IDF and semantic similarity against target roles and job descriptions, generates actionable improvement recommendations, builds a personalized 3-stage learning roadmap, and exports downloadable PDF reports.
+## About
+
+**Skills Check** is an AI-powered resume analysis and career guidance platform. It parses PDF and DOCX resumes, estimates ATS keyword coverage, compares resumes with target roles and job descriptions, identifies skill gaps, recommends suitable career paths, creates a personalized three-stage learning roadmap, and generates downloadable PDF reports.
+
+**Live Demo:** [Open Skills Check](https://skills-check-ms.vercel.app/)
+
+**Repository:** [ManikantaDodda19/skills-check](https://github.com/ManikantaDodda19/skills-check)
 
 ---
 
@@ -96,7 +102,7 @@ flowchart LR
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/manikantadodda19-commits/skills-check.git
+git clone https://github.com/ManikantaDodda19/skills-check.git
 cd skills-check
 
 # 2. Create and activate a virtual environment
@@ -163,7 +169,7 @@ Schema migrations live in `backend/migrations/001_init.sql` (`users`, `user_sess
 
 ---
 
-## 13. Screenshots
+## 13. Application Pages
 
 Run the application locally (`python backend/app.py`) and visit `http://localhost:5000`:
 - **Resume Upload & Optional JD Input:** `public/page.html`
@@ -193,7 +199,7 @@ python -m pytest -v
    - `FLASK_ENV=production`
    - `SECRET_KEY=<long-random-secret>`
    - `DATABASE_URL=<supabase-or-postgres-connection-string>`
-   - `CORS_ORIGINS=https://your-project.vercel.app`
+   - `CORS_ORIGINS=https://skills-check-ms.vercel.app`
    - Optional: `HF_API_TOKEN`, `OPENAI_API_KEY` or `GEMINI_API_KEY`
 4. Vercel routes `/upload-resume` and `/api/*` via `api/index.py` and serves static assets from `public/` per `vercel.json`.
 
